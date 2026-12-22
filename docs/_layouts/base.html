@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.title }} — {{ page.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+<nav>
+  <span class="brand">Devgeek<em> blog</em></span>
+  <div class="links">
+    <a href="{{ '/' | relative_url }}">Posts</a>
+    <a href="https://www.devgeek.io">devgeek.io</a>
+    <a href="https://github.com/teilin">GitHub</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  {{ content }}
+</main>
+
+<footer class="foot">
+  <p><strong>Devgeek blog</strong> &nbsp;·&nbsp; <a href="https://github.com/teilin" target="_blank" rel="noopener">@teilin</a> &nbsp;·&nbsp; <a href="/feed.xml">RSS</a></p>
+</footer>
+</body>
+</html>

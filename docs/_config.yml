@@ -1,0 +1,22 @@
+# Devgeek Blog — GitHub Pages / Jekyll config
+title: Devgeek Blog
+description: Dev log by Teis Lindemark — Zig, systems programming, self-hosted infra.
+baseurl: ""            # root domain (no repo subpath)
+url: "https://blog.devgeek.io"
+
+# Posts in plain Markdown, rendered into a shared layout.
+# Automatically generates/expires pages from docs/_posts/*.md
+markdown: kramdown
+highlighter: rouge
+
+plugins:
+  # Let GitHub Pages generate an RSS/Atom feed at /feed.xml.
+  - jekyll-feed
+
+# Keep things static and simple.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

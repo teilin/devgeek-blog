@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zig 0.16: the std.http client via init.io — Devgeek blog</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav>
+  <span class="brand">Devgeek<em> blog</em></span>
+  <div class="links">
+    <a href="../index.html">Posts</a>
+    <a href="https://www.devgeek.io">devgeek.io</a>
+    <a href="https://github.com/teilin">GitHub</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<article>
+  <header>
+    <h1>Zig 0.16: the std.http client via init.io</h1>
+    <div class="meta">2026-09-12 &nbsp;·&nbsp; #zig #http</div>
+  </header>
+
+  <p>When 0.16 landed, the idiomatic way to make an HTTP request changed enough that a lot of examples online are now wrong. The trap is reaching for raw sockets or TLS when the stdlib already does it for you.</p>
+
+  <h2>The change</h2>
+  <p>In 0.16, the <code>std.http.Client</code> is built on top of an <code>Io</code> context, and the cleaner way to get one is to use the <strong>full</strong> <code>std.process.Init</code> — not <code>Init.Minimal</code>:</p>
+  <pre>pub fn main(init: std.process.Init) !void {
+    const allocator = init.gpa;
+    const io = init.io;
+    // ...</pre>
+  <p>From there, one client handles TLS, redirects, and chunked encoding for you:</p>
+  <pre>var client = std.http.Client{ .allocator = allocator, .io = io };
+const result = client.fetch(.{
+    .location = .{ .url = url },
+    .method   = .GET,
+    .response_writer = &writer.writer,
+});</pre>
+
+  <h2>Why this beats manual sockets</h2>
+  <ul>
+    <li><strong>TLS is handled.</strong> You don't hand-roll the handshake or cert verification.</li>
+    <li><strong>Redirects are followed.</strong> The fetch loop deals with them internally.</li>
+    <li><strong>Body capture is one line.</strong> Point a <code>Writer.Allocating</code> at it and read <code>toArrayList().items</code> when it's done.</li>
+  </ul>
+
+  <blockquote>My rule now: if a crate is pulling in OpenSSL just to do a GET, stop — Zig's stdlib has had a real HTTP client for a while, and in 0.16 it's usable this easily.</blockquote>
+
+  <h2>One caveat: CA certs</h2>
+  <p>Because the client verifies TLS against system certificates, a <code>scratch</code> container has no certs and every HTTPS call fails. Use minimal Alpine with <code>ca-certificates</code>, or bundle a bundle file — it reads paths like <code>/etc/ssl/cert.pem</code> on Linux.</p>
+
+  <p>This is exactly how the <a href="dyndns-cloudflare.html">Cloudflare DNS updater</a> talks to the outside world — all standard library, no external deps.</p>
+
+  <p class="back"><a href="../index.html">← back to posts</a></p>
+</article>
+</div>
+
+<footer class="foot">
+  <p><strong>Devgeek blog</strong> &nbsp;·&nbsp; <a href="https://github.com/teilin" target="_blank" rel="noopener">@teilin</a></p>
+</footer>
+</body>
+</html>

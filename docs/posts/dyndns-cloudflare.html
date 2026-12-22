@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tiny Cloudflare dynamic-DNS updater in Zig — Devgeek blog</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<nav>
+  <span class="brand">Devgeek<em> blog</em></span>
+  <div class="links">
+    <a href="../index.html">Posts</a>
+    <a href="https://www.devgeek.io">devgeek.io</a>
+    <a href="https://github.com/teilin">GitHub</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<article>
+  <header>
+    <h1>A tiny Cloudflare dynamic-DNS updater in Zig</h1>
+    <div class="meta">2026-09-26 &nbsp;·&nbsp; #zig #self-hosted #dns</div>
+  </header>
+
+  <p>My home VPN lives on a residential ISP connection, which means the public IP is a moving target. Every few weeks it changes, and <code>vpn.devgeek.io</code> drifts out of date until I notice and fix it by hand. That is exactly the kind of chore a little daemon should do for me.</p>
+
+  <h2>The requirements</h2>
+  <ul>
+    <li>Check the current public IP.</li>
+    <li>If it differs from the last known value, update the DNS record at Cloudflare.</li>
+    <li>Run forever inside a container on my NAS.</li>
+  </ul>
+
+  <p>The important design decision was to keep it <strong>small</strong>. I didn't want a Python or Node runtime sitting on the NAS just to update one DNS record. Zig gives me a single static binary and a full HTTP stack in the standard library — no dependencies to ship, nothing to break.</p>
+
+  <h2>The loop</h2>
+  <pre>public IP  →  ipify.org
+last known  →  /config/previous_ip.txt
+record      →  api.cloudflare.com/v4/zones/{zone}/dns_records/{record}
+
+if public != last_known:
+    PATCH the A record to the new IP
+    write new IP to /config</pre>
+
+  <p>A few details that made it run cleanly:</p>
+  <ul>
+    <li>It <strong>only</strong> calls Cloudflare when the IP actually changed, so there's no pointless API churn or rate-limit risk.</li>
+    <li>The previous IP is persisted to a <strong>volume</strong>, so restarts don't force spurious updates.</li>
+    <li><code>std.http.Client</code> handles TLS itself; I just needed CA certs present in the container, which means an Alpine base rather than <code>scratch</code>.</li>
+  </ul>
+
+  <h2>The container</h2>
+  <p>The Dockerfile builds with <code>-Dtarget=x86_64-linux-musl</code>, producing a fully static binary. The runtime image is minimal Alpine with <code>ca-certificates</code> — that's the whole surface. The result is a ~4&nbsp;MB image pushed to GHCR.</p>
+
+  <blockquote>The fun part of this project was that "small" was a compiler flag, not a rewrite. Static musl + the stdlib's HTTP client = a daemon that's trivial to reason about.</blockquote>
+
+  <p>Live now at <a href="https://ghcr.io/teilin/dyndns-cloudflare">ghcr.io/teilin/dyndns-cloudflare</a>. Four env vars in, a named volume for state, and it just works.</p>
+
+  <p class="back"><a href="../index.html">← back to posts</a></p>
+</article>
+</div>
+
+<footer class="foot">
+  <p><strong>Devgeek blog</strong> &nbsp;·&nbsp; <a href="https://github.com/teilin" target="_blank" rel="noopener">@teilin</a></p>
+</footer>
+</body>
+</html>

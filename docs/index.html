@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devgeek Blog — teilin</title>
+<meta name="description" content="Dev log by Teis Lindemark — Zig, systems programming, self-hosted infra, and the things I build.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+<body>
+<nav>
+  <span class="brand">Devgeek<em> blog</em></span>
+  <div class="links">
+    <a href="index.html">Posts</a>
+    <a href="https://www.devgeek.io">devgeek.io</a>
+    <a href="https://github.com/teilin">GitHub</a>
+  </div>
+</nav>
+
+<div class="wrap">
+  <header class="intro">
+    <h1>Dev log — Teis Lindemark</h1>
+    <p class="sub">Zig, systems programming, self-hosted infrastructure, and whatever I'm building this week.</p>
+    <div class="cta-list">
+      <a href="https://github.com/teilin">github/teilin</a>
+      <a href="https://www.devgeek.io">devgeek.io</a>
+    </div>
+  </header>
+
+  <div class="postlist">
+
+    <article class="post">
+      <span class="date">2026-09-26</span>
+      <div>
+        <h2><a href="posts/dyndns-cloudflare.html">A tiny Cloudflare dynamic-DNS updater in Zig</a></h2>
+        <p>Keeping a VPN hostname pointed at a moving residential IP — with a single static binary, no runtime to babysit.</p>
+        <div class="tags">#zig #self-hosted #dns</div>
+      </div>
+    </article>
+
+    <article class="post">
+      <span class="date">2026-09-20</span>
+      <div>
+        <h2><a href="posts/static-site-on-github-pages.html">GitHub Pages with a custom domain, done properly</a></h2>
+        <p>docs/ folder, a CNAME record, and getting HTTPS right when your domain sits behind Cloudflare.</p>
+        <div class="tags">#github #pages #dns</div>
+      </div>
+    </article>
+
+    <article class="post">
+      <span class="date">2026-09-12</span>
+      <div>
+        <h2><a href="posts/zig-016-http-client.html">Zig 0.16: the std.http client via init.io</a></h2>
+        <p>Skip the manual sockets — the full std.process.Init gives you an Io, and std.http.Client handles TLS, redirects, and chunking for you.</p>
+        <div class="tags">#zig #http</div>
+      </div>
+    </article>
+
+    <article class="post">
+      <span class="date">2026-08-30</span>
+      <div>
+        <h2><a href="posts/azure-emulator-zing.html">Building Zing, an Azure Storage emulator in Zig</a></h2>
+        <p>Port of an Azure emulator; what the 0.14 → 0.16 migration taught me about the changing stdlib.</p>
+        <div class="tags">#zig #azure #emulator</div>
+      </div>
+    </article>
+
+  </div>
+</div>
+
+<footer class="foot">
+  <p><strong>Devgeek blog</strong> &nbsp;·&nbsp; <a href="https://github.com/teilin" target="_blank" rel="noopener">@teilin</a> &nbsp;·&nbsp; built static, hosted on GitHub Pages</p>
+</footer>
+</body>
+</html>
